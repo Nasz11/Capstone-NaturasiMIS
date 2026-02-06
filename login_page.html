@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaturasiMIS | Login</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/assets/Images/Naturasi-MIS-Logo.png" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/login_page.css" />
+</head>
+<body>
+  <div class="login-container">
+    
+    <!-- LEFT HERO PANEL -->
+    <section class="login-hero">
+      <div class="overlay"></div>
+      <div class="hero-content">
+        <img src="/assets/Images/Naturasi-MIS-Logo.png" alt="NaturasiMIS" class="hero-logo">
+        <h1>Welcome to <span>NaturasiMIS</span></h1>
+        <p>Smart Production & Inventory Monitoring<br>for Cheese Manufacturers</p>
+      </div>
+    </section>
+
+    <!-- RIGHT LOGIN PANEL -->
+    <section class="login-panel">
+      <div class="login-card">
+        <h2>Sign in to your account</h2>
+
+        <form id="loginForm">
+          <div class="input-group">
+            <i class="ri-user-line"></i>
+            <input type="text" id="username" placeholder="Username" required>
+          </div>
+
+          <div class="input-group">
+            <i class="ri-lock-2-line"></i>
+            <input type="password" id="password" placeholder="Password" required>
+          </div>
+
+          <div class="options">
+            <label><input type="checkbox"> Remember me</label>
+          </div>
+
+          <button type="submit" class="btn-primary">Log In</button>
+          <div class="feedback" id="feedback"></div>
+
+          <div class="forgot-box">
+            <p><i class="ri-information-line"></i> Forgot your password?<br>
+            <span>Contact your System Administrator</span></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="/assets/js/login_page.js"></script>
+</body>
+</html>

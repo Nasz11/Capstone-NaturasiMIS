@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaturasiMIS - Activity Logs</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/assets/Images/Naturasi-MIS-Logo.png" />
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/assets/css/dashboard.css" />
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="/assets/Images/Naturasi-MIS-Logo.png" alt="NaturasiMIS Logo" />
+        <h2>NaturasiMIS</h2>
+      </div>
+      <nav>
+        <ul>
+          <li data-page="dashboard.html">
+            <a href="/dashboard.html">
+              <i class="fas fa-home"></i> Dashboard
+            </a>
+          </li>
+          <li data-page="inventory.html">
+            <a href="/inventory.html">
+              <i class="fas fa-boxes"></i> Inventory
+            </a>
+          </li>
+          <li data-page="production.html">
+            <a href="/production.html">
+              <i class="fas fa-industry"></i> Production
+            </a>
+          </li>
+          <li data-page="batches.html">
+            <a href="/batches.html">
+              <i class="fas fa-clipboard-list"></i> Batches
+            </a>
+          </li>
+          <li data-page="reports.html">
+            <a href="/reports.html">
+              <i class="fas fa-chart-line"></i> Reports
+            </a>
+          </li>
+          <li data-page="users.html">
+            <a href="/users.html">
+              <i class="fas fa-users"></i> Manage Users
+            </a>
+          </li>
+          <li data-page="settings.html">
+            <a href="/settings.html">
+              <i class="fas fa-cogs"></i> System Settings
+            </a>
+          </li>
+          <li data-page="logs.html">
+            <a href="/logs.html" class="active">
+              <i class="fas fa-list-alt"></i> Activity Logs
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="header">
+        <div class="header-left">
+          <h1 id="welcome-message">Activity Logs</h1>
+          <p>Monitor all user activities and system changes for accountability.</p>
+        </div>
+        <div class="header-right">
+          <div class="search-profile">
+            <input type="text" class="search-bar" placeholder="Search logs..." />
+            <div class="admin-menu">
+              <div class="admin-trigger" id="adminTrigger">
+                <img src="https://i.pravatar.cc/100" alt="User Avatar">
+                <span id="userDisplayName">Admin</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <ul class="dropdown" id="profileDropdown">
+                <li id="accountSettings"><i class="fas fa-user-cog"></i> Account Settings</li>
+                <li id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="activityLogs" class="audit-log-section">
+        <div class="module-header">
+          <h2><i class="fas fa-list-alt"></i> Activity Log Records</h2>
+          <div class="actions">
+            <div class="search-wrapper">
+              <i class="fas fa-search"></i>
+              <input type="text" placeholder="Search user, module, or action..." class="input-search" />
+            </div>
+            <button class="btn-refresh view-audit-btn" title="Refresh Logs">
+              <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Date & Time</th>
+                <th>User</th>
+                <th>Module</th>
+                <th>Action</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="logTableBody">
+              <tr>
+                <td>2025-04-23 10:42 AM</td>
+                <td>Admin</td>
+                <td>Production</td>
+                <td>Created Batch</td>
+                <td>Batch #004 added</td>
+              </tr>
+              <tr>
+                <td>2025-04-23 09:15 AM</td>
+                <td>Staff</td>
+                <td>Inventory</td>
+                <td>Updated Stock</td>
+                <td>Compost Soil +25 kg</td>
+              </tr>
+              <tr>
+                <td>2025-04-22 02:20 PM</td>
+                <td>Admin</td>
+                <td>Users</td>
+                <td>Added New User</td>
+                <td>Username: jdelacruz</td>
+              </tr>
+              <tr>
+                <td>2025-04-21 04:11 PM</td>
+                <td>Manager</td>
+                <td>Reports</td>
+                <td>Generated Report</td>
+                <td>Weekly Output Summary</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Logout Modal -->
+  <div id="logoutModal" class="logout-modal">
+    <div class="logout-content">
+      <h3>Confirm Logout</h3>
+      <p>Are you sure you want to log out of your account?</p>
+      <div class="logout-buttons">
+        <button id="cancelLogout" class="cancel-btn">Cancel</button>
+        <button id="confirmLogout" class="confirm-btn">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT SETTINGS MODAL -->
+  <div id="accountSettingsModal" class="modal">
+    <div class="modal-content account-settings-modal">
+      <h2><i class="fas fa-user-cog"></i> Account Settings</h2>
+      
+      <div class="profile-section">
+        <div class="profile-picture-wrapper">
+          <img id="profilePreview" src="https://i.pravatar.cc/150" alt="Profile" class="profile-picture">
+          <label for="profilePictureInput" class="profile-camera-btn">
+            <i class="fas fa-camera"></i>
+          </label>
+          <input type="file" id="profilePictureInput" accept="image/*" class="profile-input-hidden">
+        </div>
+        <h3 class="profile-username" id="accountUsername">Admin</h3>
+        <p class="profile-role" id="accountRole">Administrator</p>
+      </div>
+
+      <form id="accountSettingsForm" class="form-grid">
+        <div class="form-group">
+          <label for="settingsUsername">
+            <i class="fas fa-user"></i> Username
+          </label>
+          <input type="text" id="settingsUsername" placeholder="Enter username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="settingsEmail">
+            <i class="fas fa-envelope"></i> Email Address
+          </label>
+          <input type="email" id="settingsEmail" placeholder="your.email@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="settingsCurrentPassword">
+            <i class="fas fa-lock"></i> Current Password
+          </label>
+          <input type="password" id="settingsCurrentPassword" placeholder="Enter current password" />
+        </div>
+
+        <div class="form-group">
+          <label for="settingsNewPassword">
+            <i class="fas fa-key"></i> New Password
+          </label>
+          <input type="password" id="settingsNewPassword" placeholder="Enter new password" />
+        </div>
+
+        <div class="form-group">
+          <label for="settingsTheme">
+            <i class="fas fa-palette"></i> Theme
+          </label>
+          <select id="settingsTheme">
+            <option value="default">Default (Green)</option>
+            <option value="light">Light Mode</option>
+            <option value="dark">Dark Mode</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="settingsLanguage">
+            <i class="fas fa-globe"></i> Language
+          </label>
+          <select id="settingsLanguage">
+            <option value="en">English</option>
+            <option value="tl">Tagalog</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+
+        <div class="form-group form-group-full">
+          <label class="checkbox-label">
+            <input type="checkbox" id="settingsNotifications" checked class="checkbox-input">
+            <span><i class="fas fa-bell"></i> Enable Email Notifications</span>
+          </label>
+          <p class="checkbox-description">
+            Receive alerts for low stock, production updates, and system notifications
+          </p>
+        </div>
+
+        <div class="form-group form-group-full">
+          <label class="checkbox-label">
+            <input type="checkbox" id="settings2FA" class="checkbox-input">
+            <span><i class="fas fa-shield-alt"></i> Enable Two-Factor Authentication</span>
+          </label>
+          <p class="checkbox-description">
+            Add an extra layer of security to your account
+          </p>
+        </div>
+
+        <div class="modal-buttons">
+          <button type="button" id="closeAccountSettings" class="btn-cancel">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+          <button type="submit" class="btn-save">
+            <i class="fas fa-save"></i> Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- JavaScript -->
+  <script src="/assets/js/dashboard.js"></script>
+</body>
+</html>
